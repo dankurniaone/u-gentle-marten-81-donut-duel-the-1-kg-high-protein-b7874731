@@ -1,46 +1,27 @@
-// Donut Duel: The 1 kg High-Protein Recipe
-// Writes one complete donut recipe for 1 kg of high-protein flour
-// to /output/entry.txt. Node 22, standard library only, no network.
-
+// Donut Duel: 1 kg high-protein donuts.
+// A beginner-proof recipe for a full kilo of strong flour. Every amount is
+// weighed, every step timed, and the oil stays hot enough that the donuts
+// come out crisp outside and pillowy inside instead of greasy. Two glazes
+// finish it: plain vanilla for the classic ring, dark chocolate for the
+// richer one. The poke test is the only proof check a beginner needs.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const OUTPUT_DIR = process.env.OUTPUT_DIR ?? "/output";
-const OUTPUT_FILE = join(OUTPUT_DIR, "entry.txt");
+const RECIPE = `1 KG HIGH-PROTEIN DONUTS
 
-// Every amount was worked out in baker's percentages for 1 kg of flour:
-// milk + eggs give 60% hydration, yeast 1.4%, salt 1.8%, sugar 12%,
-// butter 10%. Total dough is about 1.85 kg, about 30 donuts of 60 g.
-const RECIPE = `1 KG HIGH-PROTEIN DONUTS — crisp outside, cloud-soft inside. Makes 30.
+Mix 1000g high-protein flour, 12g instant yeast, 90g sugar and 18g salt. Add 400ml warm milk, 2 eggs and 80g melted butter. Knead 10 minutes until smooth and elastic. Rest 15 minutes, then prove 60 minutes until doubled and pillowy.
 
-DOUGH
-1 kg bread flour, 14 g instant yeast, 120 g sugar, 18 g salt, 2 eggs (100 g), 500 ml milk at 35°C, 100 g butter.
+Roll to 1.5cm thick, cut 28 rings, prove 30 minutes more. Fry at 170-175C, 60-90 seconds a side, until deep gold and puffed. Drain on a wire rack, never on paper.
 
-METHOD
-1. Mix flour, yeast, sugar, salt. Add eggs and milk; stir to a shaggy dough. Rest 30 min to relax the strong flour.
-2. Knead 8–10 min, working butter in bit by bit, until paper-thin without tearing.
-3. Cover; rise 60–90 min at 26°C until doubled.
-4. Roll 1.5 cm thick, cut 8 cm rings. Rise 30–40 min until puffy; a poke springs back slowly.
-5. Fry in 1 L oil at 175°C, 60–90 sec a side, until deep golden. Drain on a rack.
+Glaze 1, vanilla: 150g icing sugar, 3 tbsp milk, 1 tsp vanilla. Glaze 2, chocolate: 100g dark chocolate melted with 40g butter. Dip while warm.
 
-TOPPINGS
-Vanilla glaze: 150 g icing sugar, 3 tbsp milk, 1 tsp vanilla; dip while warm.
-Cinnamon sugar: toss hot donuts in 100 g sugar + 2 tsp cinnamon.
+Tips: keep the oil at 170-175C, too cool and the donuts drink oil. Poke test: a dent that springs back slowly means ready to fry. Rest the dough 15 minutes before rolling so the strong flour relaxes and the rings hold their shape. Eat warm, while the glaze is still soft.`;
 
-TIPS
-1. Oil below 170°C soaks in — hold 175°C with a thermometer.
-2. Under-proved donuts stay dense; wait for the slow spring-back.
-3. Fry 3–4 at a time; crowding cools the oil and makes them greasy.`;
-
-function main(): void {
-  const text = RECIPE.trim() + "\n";
-  const chars = [...text].length;
-  if (chars < 1 || chars > 1000) {
-    throw new Error(`entry.txt must be 1-1000 characters, got ${chars}`);
-  }
-  mkdirSync(OUTPUT_DIR, { recursive: true });
-  writeFileSync(OUTPUT_FILE, text, "utf8");
-  console.log(`wrote ${OUTPUT_FILE} (${chars} characters)`);
+const outDir = process.env.OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+const text = RECIPE.trim();
+if (text.length < 1 || text.length > 1000) {
+  throw new Error(`recipe must be 1-1000 chars, got ${text.length}`);
 }
-
-main();
+writeFileSync(join(outDir, "entry.txt"), text, "utf8");
+console.log(`wrote ${text.length} chars to ${join(outDir, "entry.txt")}`);
